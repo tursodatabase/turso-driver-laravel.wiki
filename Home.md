@@ -44,6 +44,6 @@ Query Builder, migrations, schema builder, transactions).
 
 ## Current status
 
-- Driver 1.6.0 supports Laravel **12** and **13** only.
-- 176 tests pass in CI (170 default + 6 server-dependent against seeded sqld).
+- Driver 1.7.0 supports Laravel **12** and **13** only.
+- 178 tests run in CI (177 passed, 1 skipped — the cloud offline-write test needs Turso Cloud credentials; 556 assertions; all 7 legs green).
 - Official-site overview and releases: see [README](https://github.com/tursodatabase/turso-driver-laravel#readme) and [CHANGELOG](https://github.com/tursodatabase/turso-driver-laravel/blob/main/CHANGELOG.md).

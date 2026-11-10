@@ -47,3 +47,11 @@ speak to a plain `http://` sqld server.
 ## No L10/11 support, no offline-write in CI
 
 See above. These are documented, not hidden.
+
+## 1.7.0+ blob writes — downgrade caveat
+
+Transport for blobs changed in 1.7.0: transported blobs are written with an
+explicit `libsqlblob:` marker so reads decode them unambiguously. Data
+written by 1.7.0+ needs 1.7.0+ to be read back correctly (older drivers
+surface the raw marker string). Unmarked data written by earlier releases
+is still decoded via the legacy double-base64 heuristic.

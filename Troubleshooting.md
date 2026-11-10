@@ -54,3 +54,12 @@ this key. The file must not pre-exist.
 
 Intentional. In the sqld flavor, `syncInterval: 0` disables automatic
 background sync; manual `DB::sync()` still works.
+
+## Text reads back as binary garbage (e.g. `¢r` instead of the stored word)
+
+**Cause:** driver ≤ 1.6.0 treated any string cell that was canonical, printable
+base64 as a double-encoded blob and decoded it twice — plain text like the
+Faker word `bzwobkku` turned into two garbage bytes.
+
+**Fix:** upgrade to ≥ 1.7.0. Blob transport now writes an explicit
+`libsqlblob:` marker and plain alphabetic text is never double-decoded.
